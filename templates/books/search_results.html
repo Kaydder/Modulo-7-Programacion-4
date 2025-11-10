@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Buscar libros - Biblioteca personal{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <header class="panel-header">
+      <h2>Resultados de búsqueda</h2>
+      <a class="button secondary" href="{{ url_for('list_books') }}">Volver</a>
+    </header>
+
+    {% if term %}
+      <p>Mostrando resultados para <strong>{{ term }}</strong>.</p>
+      {% if books %}
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Año</th>
+              <th>Género</th>
+              <th class="actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for book in books %}
+              <tr>
+                <td>{{ book['title'] }}</td>
+                <td>{{ book['author'] }}</td>
+                <td>{{ book['year'] or '—' }}</td>
+                <td>{{ book['genre'] or '—' }}</td>
+                <td class="actions">
+                  <a class="button secondary" href="{{ url_for('edit_book', book_id=book['id']) }}">Editar</a>
+                  <a class="button danger" href="{{ url_for('delete_book', book_id=book['id']) }}">Eliminar</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="empty-state">No se encontraron resultados para tu búsqueda.</p>
+      {% endif %}
+    {% else %}
+      <p class="empty-state">Ingresa un término en el buscador para comenzar.</p>
+    {% endif %}
+  </section>
+{% endblock %}
